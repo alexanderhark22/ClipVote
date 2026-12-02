@@ -83,6 +83,10 @@ export default function Home() {
   }
 
   async function vote(id: number, amount: string) {
+    if (!amount.trim()) {
+      setVoteMsg((messages) => ({ ...messages, [id]: "✗ Enter a vote amount" }));
+      return;
+    }
     if (!account) {
       connect();
       return;
